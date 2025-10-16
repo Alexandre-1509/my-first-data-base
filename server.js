@@ -12,6 +12,22 @@ app.get('/usuarios', async (req, res) => {
     res.status(200).json(allUsers)
 })
 
+app.post('/usuarios', async (req, res) => {
+
+    const {name, surname, email, age} = req.body
+    
+    const user = await prisma.user.create({
+        data: {
+            name: name,
+            surname: surname,
+            email: email,
+            age: age
+        }
+    })
+
+    res.status(201).json(user)
+})
+
 app.listen(port, () => console.log(`O servidor está rodando na porta: ${port}`))
 
 
