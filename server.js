@@ -46,6 +46,16 @@ app.put('/usuarios/:id', async (req, res) => {
     res.status(200).json(userUpdated)
 })
 
+app.delete('/usuarios/:id', async (req, res) => {
+    const userDeleted = await prisma.user.delete({
+        where: {
+            id: req.params.id
+        }
+    })
+
+    res.status(200).json(userDeleted)
+})
+
 app.listen(port, () => console.log(`O servidor está rodando na porta: ${port}`))
 
 
