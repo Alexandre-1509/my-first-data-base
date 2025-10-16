@@ -15,7 +15,7 @@ app.get('/usuarios', async (req, res) => {
 app.post('/usuarios', async (req, res) => {
 
     const {name, surname, email, age} = req.body
-    
+
     const user = await prisma.user.create({
         data: {
             name: name,
@@ -26,6 +26,24 @@ app.post('/usuarios', async (req, res) => {
     })
 
     res.status(201).json(user)
+})
+
+app.put('/usuarios/:id', async (req, res) => {
+    const {name, surname, email, age} = req.body
+
+    const userUpdated = await prisma.user.update({
+        where:{
+            id: req.params.id
+        },
+        data: {
+            name: name,
+            surname: surname,
+            email: email,
+            age: age
+        }
+    })
+
+    res.status(200).json(userUpdated)
 })
 
 app.listen(port, () => console.log(`O servidor está rodando na porta: ${port}`))
